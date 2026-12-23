@@ -188,6 +188,15 @@ The project specification is the binding authority. Where this generated design 
 - Prefer native buttons and inputs over clickable `div` elements.
 - Respect `prefers-reduced-motion` globally and through Framer Motion `useReducedMotion()`.
 
+### Motion and Touch Guidelines
+
+- Animate only 1–2 key elements per view; do not animate every decorative element.
+- Use ease-out for entrances and ease-in for exits; avoid linear UI transitions.
+- Do not rely on hover for important actions; primary interactions must work by tap/click.
+- Keep at least 8px between adjacent touch targets.
+- Avoid infinite decorative animations; use continuous motion only for loading indicators.
+- Ensure touch targets are comfortably sized on mobile, especially keypad and planner controls.
+
 ---
 
 ## Anti-Patterns (Do NOT Use)
