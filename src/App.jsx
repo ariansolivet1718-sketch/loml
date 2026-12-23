@@ -3,9 +3,11 @@ import AnniversaryPage from './pages/AnniversaryPage';
 import WelcomePage from './pages/WelcomePage';
 import LetterPage from './pages/LetterPage';
 import MemoriesPage from './pages/MemoriesPage';
+import FinalQuestionPage from './pages/FinalQuestionPage';
 
 export default function App() {
   const [page, setPage] = useState(0);
+  const [notYetSelected, setNotYetSelected] = useState(false);
 
   const advanceFromAnniversary = () => {
     setPage(1);
@@ -21,6 +23,14 @@ export default function App() {
 
   const advanceFromMemories = () => {
     setPage(4);
+  };
+
+  const handleYes = () => {
+    setPage(5);
+  };
+
+  const handleNotYet = () => {
+    setNotYetSelected(true);
   };
 
   if (page === 0) {
@@ -51,6 +61,25 @@ export default function App() {
     return (
       <main className="min-h-screen bg-cream font-body text-warm">
         <MemoriesPage onNext={advanceFromMemories} />
+      </main>
+    );
+  }
+
+  if (page === 4) {
+    return (
+      <main className="min-h-screen bg-cream font-body text-warm" data-not-yet={notYetSelected ? 'true' : 'false'}>
+        <FinalQuestionPage onYes={handleYes} onNotYet={handleNotYet} />
+      </main>
+    );
+  }
+
+  if (page === 5) {
+    return (
+      <main className="min-h-screen bg-cream font-body text-warm">
+        <div className="flex min-h-screen flex-col items-center justify-center px-6 text-center">
+          <h1 className="font-heading text-4xl leading-tight text-warm sm:text-5xl">Then let&apos;s make a little plan. ♡</h1>
+          <p className="mt-4 font-body text-base text-warm/80">Date planner coming next...</p>
+        </div>
       </main>
     );
   }
