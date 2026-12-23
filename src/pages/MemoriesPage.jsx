@@ -4,6 +4,16 @@ import { ArrowRight } from 'lucide-react';
 import ScratchCard from '../components/memories/ScratchCard';
 import collageImage from '../assets/images/memory-collage.jpg';
 
+const collageModules = import.meta.glob('../assets/images/collage/*.{jpg,jpeg,png,webp}', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+
+const collageImages = Object.entries(collageModules)
+  .sort(([left], [right]) => left.localeCompare(right))
+  .map(([, url]) => url);
+
 const focusRing = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mauve focus-visible:ring-offset-2 focus-visible:ring-offset-cream';
 
 export default function MemoriesPage({ onNext }) {
@@ -25,6 +35,7 @@ export default function MemoriesPage({ onNext }) {
           <ScratchCard
             imageSrc={collageImage}
             imageAlt="A collage of our memories together"
+            images={collageImages}
             onComplete={() => setRevealed(true)}
           />
         </div>

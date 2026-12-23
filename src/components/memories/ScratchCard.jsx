@@ -7,6 +7,7 @@ const focusRing = 'focus-visible:outline-none focus-visible:ring-2 focus-visible
 export default function ScratchCard({
   imageSrc,
   imageAlt,
+  images = [],
   revealThreshold = 0.6,
   onComplete,
   fallbackLabel = 'Reveal our memories ♡',
@@ -15,6 +16,7 @@ export default function ScratchCard({
   const containerRef = useRef(null);
   const isScratchingRef = useRef(false);
   const completedRef = useRef(false);
+  const hasScratchedRef = useRef(false);
   const lastSampleRef = useRef(0);
   const [revealed, setRevealed] = useState(false);
   const reduceMotion = useReducedMotion();
@@ -29,7 +31,7 @@ export default function ScratchCard({
   const drawCover = useCallback(() => {
     const canvas = canvasRef.current;
     const container = containerRef.current;
-    if (!canvas || !container || completedRef.current) return;
+    if (!canvas || !container || completedRef.current || hasScratchedRef.current) return;
     const rect = container.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
     const width = Math.max(1, Math.floor(rect.width));
@@ -89,6 +91,7 @@ export default function ScratchCard({
     if (!canvas || !point) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
+    hasScratchedRef.current = true;
     ctx.save();
     ctx.globalCompositeOperation = 'destination-out';
     ctx.beginPath();
@@ -145,8 +148,8 @@ export default function ScratchCard({
   return (
     <div className="mx-auto w-full max-w-xl">
       <p className="mb-4 text-center font-body text-sm text-mauve">Use your finger to scratch.</p>
-      <div ref={containerRef} className="relative aspect-[4/3] w-full overflow-hidden rounded-[2rem] border border-blush/70 bg-cream shadow-[0_16px_40px_rgba(112,84,91,0.12)]">
-        <MemoryCollage src={imageSrc} alt={imageAlt} />
+      <div ref={containerRef} className="relative min-h-[16rem] w-full overflow-hidden rounded-[2rem] border border-blush/70 bg-cream shadow-[0_16px_40px_rgba(112,84,91,0.12)]">
+        <MemoryCollage src={imageSrc} alt={imageAlt} images={images} />
         {!revealed ? (
           <motion.canvas
             ref={canvasRef}
