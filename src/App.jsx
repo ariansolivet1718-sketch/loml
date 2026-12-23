@@ -2,6 +2,7 @@ import { useState } from 'react';
 import AnniversaryPage from './pages/AnniversaryPage';
 import WelcomePage from './pages/WelcomePage';
 import LetterPage from './pages/LetterPage';
+import MemoriesPage from './pages/MemoriesPage';
 
 export default function App() {
   const [page, setPage] = useState(0);
@@ -16,6 +17,10 @@ export default function App() {
 
   const advanceFromLetter = () => {
     setPage(3);
+  };
+
+  const advanceFromMemories = () => {
+    setPage(4);
   };
 
   if (page === 0) {
@@ -38,6 +43,14 @@ export default function App() {
     return (
       <main className="min-h-screen bg-cream font-body text-warm">
         <LetterPage onNext={advanceFromLetter} />
+      </main>
+    );
+  }
+
+  if (page === 3) {
+    return (
+      <main className="min-h-screen bg-cream font-body text-warm">
+        <MemoriesPage onNext={advanceFromMemories} />
       </main>
     );
   }
