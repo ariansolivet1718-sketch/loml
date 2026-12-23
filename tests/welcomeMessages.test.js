@@ -14,6 +14,18 @@ describe('welcomeMessages', () => {
     expect(WELCOME_MESSAGES[1].text).toBe("I know things haven't been easy between us lately.");
   });
 
+  it('has all seven exact messages in order', () => {
+    expect(WELCOME_MESSAGES.map((message) => message.text)).toEqual([
+      'Hi, you. ♡',
+      "I know things haven't been easy between us lately.",
+      "But there's something I've been wanting to tell you.",
+      'I made something special, just for you.',
+      "It's a little collection of my thoughts and memories.",
+      "I hope you'll take a moment to go through it.",
+      'Ready?',
+    ]);
+  });
+
   it('has the exact last message', () => {
     expect(WELCOME_MESSAGES[WELCOME_MESSAGES.length - 1].text).toBe('Ready?');
   });
