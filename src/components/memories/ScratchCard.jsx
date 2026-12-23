@@ -154,7 +154,7 @@ export default function ScratchCard({
           <motion.canvas
             ref={canvasRef}
             data-testid="scratch-canvas"
-            className="absolute inset-0 h-full w-full cursor-pointer touch-none"
+            className="absolute inset-0 z-20 h-full w-full cursor-pointer touch-none"
             style={{ touchAction: 'none' }}
             initial={{ opacity: 1 }}
             animate={{ opacity: 1 }}
@@ -168,7 +168,7 @@ export default function ScratchCard({
           />
         ) : null}
         {!revealed ? (
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <div className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center">
             <div className="rounded-full bg-white/20 px-5 py-2 font-body text-sm font-medium text-white backdrop-blur-[1px]">
               Scratch gently ♡
             </div>

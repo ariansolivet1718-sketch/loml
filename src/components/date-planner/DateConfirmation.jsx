@@ -58,10 +58,12 @@ export default function DateConfirmation({ selection, onCopy }) {
 
       <div className="mt-8 flex justify-center">
         <img
-          src="https://media.tenor.com/PAwWjD6y2KQAAAAi/sappy-seals-uwu.gif"
-          alt="Cute happy seal celebration"
-          className="h-40 w-40 rounded-2xl object-contain"
+          src="https://media1.tenor.com/m/X666gOTjGwYAAAAC/sappy-seals-sappy.gif"
+          alt="Sappy Seals uwu celebration"
+          width="498"
+          height="498"
           loading="lazy"
+          className="aspect-square w-full max-w-xs rounded-2xl object-contain"
         />
       </div>
     </motion.div>
