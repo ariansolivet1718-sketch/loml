@@ -5,16 +5,20 @@ import IPhoneKeypad from './IPhoneKeypad';
 import UnlockAnimation from './UnlockAnimation';
 
 const ERROR_MESSAGE = 'That date doesn’t look familiar. Try again. ♡';
+const EXPECTED_LENGTH = ANNIVERSARY_INPUT.length;
 const DISPLAY_DIGITS = ANNIVERSARY_DISPLAY.replace(/\D/g, '');
+const SLOT_COUNT = DISPLAY_DIGITS.length || EXPECTED_LENGTH;
 const SUCCESS_DELAY_MS = 800;
 const ERROR_CLEAR_DELAY_MS = 600;
 
 function formatDisplay(enteredDigits) {
-  const digits = DISPLAY_DIGITS.split('').map((placeholderDigit, index) => {
-    return enteredDigits[index] ?? placeholderDigit;
-  });
+  const digits = Array.from({ length: SLOT_COUNT }, (_, index) => (enteredDigits[index] ? '●' : '○'));
 
-  return `${digits.slice(0, 2).join('')} / ${digits.slice(2, 4).join('')} / ${digits.slice(4, 8).join('')}`;
+  if (SLOT_COUNT === 4) {
+    return `${digits.slice(0, 2).join(' ')}   ${digits.slice(2, 4).join(' ')}`;
+  }
+
+  return `${digits.slice(0, 2).join(' ')}   ${digits.slice(2, 4).join(' ')}   ${digits.slice(4, 8).join(' ')}`;
 }
 
 export default function AnniversaryGate({ onSuccess }) {
@@ -45,7 +49,7 @@ export default function AnniversaryGate({ onSuccess }) {
   };
 
   const handleDigit = (digit) => {
-    if (unlocked || enteredDigits.length >= 8) {
+    if (unlocked || enteredDigits.length >= EXPECTED_LENGTH) {
       return;
     }
 
@@ -57,7 +61,7 @@ export default function AnniversaryGate({ onSuccess }) {
     const nextDigits = enteredDigits + digit;
     setEnteredDigits(nextDigits);
 
-    if (nextDigits.length !== 8) {
+    if (nextDigits.length !== EXPECTED_LENGTH) {
       return;
     }
 
@@ -93,7 +97,7 @@ export default function AnniversaryGate({ onSuccess }) {
       <p className="mt-3 font-body text-base text-warm/70">A little memory only we know...</p>
 
       <div
-        aria-label={`Anniversary date entry, ${enteredDigits.length} of 8 digits entered`}
+        aria-label={`Anniversary date entry, ${enteredDigits.length} of ${EXPECTED_LENGTH} digits entered`}
         className="mt-8 rounded-full border border-blush bg-white px-8 py-3 font-heading text-2xl tracking-[0.2em] text-warm shadow-[0_8px_24px_rgba(112,84,91,0.08)]"
       >
         {formatDisplay(enteredDigits)}

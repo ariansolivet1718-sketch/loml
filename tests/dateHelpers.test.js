@@ -1,13 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import { isValidAnniversaryInput, matchesAnniversary } from '../src/utils/dateHelpers';
 
-describe('isValidAnniversaryInput', () => {
+describe('dateHelpers', () => {
   it('returns false for an empty string', () => {
     expect(isValidAnniversaryInput('')).toBe(false);
   });
 
-  it('returns false for fewer than 8 digits', () => {
+  it('returns false for unsupported lengths', () => {
     expect(isValidAnniversaryInput('12345')).toBe(false);
+  });
+
+  it('returns true for exactly 4 digits', () => {
+    expect(isValidAnniversaryInput('1011')).toBe(true);
   });
 
   it('returns true for exactly 8 digits', () => {
@@ -16,15 +20,15 @@ describe('isValidAnniversaryInput', () => {
 });
 
 describe('matchesAnniversary', () => {
-  it('returns true when the value matches the expected anniversary', () => {
-    expect(matchesAnniversary('12345678', '12345678')).toBe(true);
+  it('returns true for the exact configured value', () => {
+    expect(matchesAnniversary('1011', '1011')).toBe(true);
   });
 
-  it('returns false when the value differs from the expected anniversary', () => {
-    expect(matchesAnniversary('12345677', '12345678')).toBe(false);
+  it('returns false for an incorrect value', () => {
+    expect(matchesAnniversary('1012', '1011')).toBe(false);
   });
 
-  it('returns false when the value is shorter than the expected anniversary', () => {
-    expect(matchesAnniversary('123456', '12345678')).toBe(false);
+  it('returns false for a value that is too short', () => {
+    expect(matchesAnniversary('101', '1011')).toBe(false);
   });
 });

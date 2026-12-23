@@ -1,4 +1,4 @@
-const ANNIVERSARY_PATTERN = /^\d{8}$/;
+const ANNIVERSARY_PATTERN = /^\d{4}(\d{4})?$/;
 
 export function isValidAnniversaryInput(value) {
   return typeof value === 'string' && ANNIVERSARY_PATTERN.test(value);
