@@ -55,6 +55,15 @@ export default function DateConfirmation({ selection, onCopy }) {
         {copied ? <Check aria-hidden="true" className="h-4 w-4" /> : <Copy aria-hidden="true" className="h-4 w-4" />}
         {copied ? 'Copied!' : 'Copy date details'}
       </button>
+
+      <div className="mt-8 flex justify-center">
+        <img
+          src="https://media.tenor.com/PAwWjD6y2KQAAAAi/sappy-seals-uwu.gif"
+          alt="Cute happy seal celebration"
+          className="h-40 w-40 rounded-2xl object-contain"
+          loading="lazy"
+        />
+      </div>
     </motion.div>
   );
 }
