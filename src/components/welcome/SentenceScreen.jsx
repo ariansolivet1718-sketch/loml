@@ -55,7 +55,7 @@ export default function SentenceScreen({ message, index, total, onNext, onPrevio
           onClick={onNext}
           className={`flex min-h-11 cursor-pointer items-center gap-1 rounded-full bg-rose px-6 font-body text-base font-semibold text-white shadow-[0_8px_24px_rgba(112,84,91,0.15)] transition duration-200 ease-out hover:bg-mauve ${focusRingClassName}`}
         >
-          Continue
+          {isLast ? "Let's begin ♡" : 'Continue'}
           {isLast ? (
             <Heart aria-hidden="true" fill="currentColor" className="h-5 w-5" strokeWidth={1.75} />
           ) : (

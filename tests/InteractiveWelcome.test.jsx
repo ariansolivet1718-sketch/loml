@@ -4,7 +4,8 @@ import InteractiveWelcome from '../src/components/welcome/InteractiveWelcome';
 import { WELCOME_MESSAGES } from '../src/data/welcomeMessages';
 
 function clickContinue() {
-  fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+  const button = screen.queryByRole('button', { name: 'Continue' }) || screen.getByRole('button', { name: "Let's begin ♡" });
+  fireEvent.click(button);
 }
 
 describe('InteractiveWelcome', () => {
